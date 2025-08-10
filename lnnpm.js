@@ -90,7 +90,7 @@ class LightningNPM {
     const subcommand = args[1];
     const packages = args.slice(1);
 
-    if (command === "install" && packages.length > 0) {
+    if (packages.length > 0 && (command === "install" || command === "i")) {
       await this.handleInstall(packages);
     } else if (command === "cache" && subcommand) {
       this.handleCacheCommand(subcommand);
